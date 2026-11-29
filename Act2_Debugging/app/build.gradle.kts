@@ -9,7 +9,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.aboutme"
+        applicationId = "ph.edu.nu.jondiz.aboutme"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
