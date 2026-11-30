@@ -20,6 +20,7 @@ Repository for Android Studio (Java + XML) hands-on laboratory activities for **
 | **Activity 1** | Build Your "About Me" Screen | [`Act1_AboutMe`](./Act1_AboutMe) | ✅ Completed |
 | **Activity 2** | Bug Hunt: Debugging Your About Me App | [`Act2_Debugging`](./Act2_Debugging) | ✅ Completed |
 | **Activity 3** | Tindahan Order App (Lab 1 of 4): Add the Views | [`Act3_ViewsAndParameters`](./Act3_ViewsAndParameters) | ✅ Completed |
+| **Activity 4** | Tindahan Order App (Lab 2 of 5): Arrange It in Rows (`LinearLayout`) | [`Act4_Linear_Layout`](./Act4_Linear_Layout) | ✅ Completed |
 
 ---
 
@@ -147,7 +148,7 @@ public class MainActivity extends AppCompatActivity {
 * **Store Name:** Tindahan ni AJ
 * **Product:** Itlog (`₱12.00`)
 * **Delivery Fee:** `₱20`
-* **Location & Hours (for Lab 4):** San Isidro · `6 am - 9 pm`
+* **Location & Hours (for later lab):** San Isidro · `6 am - 9 pm`
 
 ### What Was Done
 * **Step A – Project Setup:** Configured `TindahanApp` in Java with package & `applicationId` set to `ph.edu.nu.jondiz.tindahan`.
@@ -223,6 +224,163 @@ public class MainActivity extends AppCompatActivity {
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Add to Order" />
+
+    </LinearLayout>
+
+</LinearLayout>
+```
+
+</details>
+
+<details>
+<summary><strong>Activity 4: Tindahan Order App – Arrange It in Rows (Lab 2 of 5) — Click to show more</strong></summary>
+
+* **Full README:** [Act4_Linear_Layout/README.md](./Act4_Linear_Layout/README.md)
+* **Instructions DOCX:** [Lab_Tindahan_Arrange_It_in_Rows_Student_Copy.docx](./Act4_Linear_Layout/Lab_Tindahan_Arrange_It_in_Rows_Student_Copy.docx)
+* **Date:** November 30, 2026
+
+### What Was Done
+* **Step A & B – Nested `LinearLayout` Rows:** Replaced the `content` `LinearLayout` with 3 horizontal rows inside the vertical `content` container while keeping `txtStore` (`Tindahan ni AJ`).
+* **Step C – `layout_weight` & Row Structure:**
+  * **Row 1 (Product):** `imgProduct` (`96dp × 96dp`) beside a nested vertical `LinearLayout` (`layout_width="0dp"`, `layout_weight="1"`) containing `txtProduct` and `txtPrice`.
+  * **Row 2 (Quantity):** `btnMinus`, `edtQty`, and `btnPlus` sharing row width with `layout_width="0dp"` and weights `1 : 3 : 1`.
+  * **Row 3 (Buttons):** `btnClear` and `btnAdd` sharing row width with `layout_width="0dp"` and weights `1 : 2`.
+* **Make It Yours:**
+  1. Restored `Itlog`, `₱12.00`, and `Deliver to my house (+₱20)`.
+  2. Set `btnAdd` `layout_weight="2"` (twice as wide as `btnClear`).
+  3. Set `edtQty` `layout_weight="3"` (three times as wide as `-` and `+`).
+  4. Changed `edtQty` starting quantity `android:text` from `"1"` to `"2"`.
+
+### XML Layout (`Act4_Linear_Layout/app/src/main/res/layout/activity_main.xml`)
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F7F5EF">
+
+    <!-- EXAMPLE: this TextView is done for you -->
+    <TextView
+        android:id="@+id/txtStore"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tindahan ni AJ"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#1B2A56" />
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- ROW 1: product (horizontal) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/imgProduct"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:src="@mipmap/ic_launcher"
+                android:contentDescription="Product photo" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="16dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtProduct"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Itlog"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/txtPrice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="₱12.00"
+                    android:textSize="18sp"
+                    android:textColor="#8A6A0E" />
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ROW 2: quantity (horizontal, weights 1 : 3 : 1) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnMinus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="-" />
+
+            <EditText
+                android:id="@+id/edtQty"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:gravity="center"
+                android:text="2"
+                android:hint="Quantity"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/btnPlus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="+" />
+
+        </LinearLayout>
+
+        <CheckBox
+            android:id="@+id/chkDeliver"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Deliver to my house (+₱20)" />
+
+        <!-- ROW 3: buttons (horizontal, weights 1 : 2) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnClear"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Clear" />
+
+            <Button
+                android:id="@+id/btnAdd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:layout_marginStart="8dp"
+                android:text="Add to Order" />
+
+        </LinearLayout>
 
     </LinearLayout>
 
