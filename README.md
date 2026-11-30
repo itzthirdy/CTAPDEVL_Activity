@@ -19,6 +19,7 @@ Repository for Android Studio (Java + XML) hands-on laboratory activities for **
 | :--- | :--- | :--- | :--- |
 | **Activity 1** | Build Your "About Me" Screen | [`Act1_AboutMe`](./Act1_AboutMe) | ✅ Completed |
 | **Activity 2** | Bug Hunt: Debugging Your About Me App | [`Act2_Debugging`](./Act2_Debugging) | ✅ Completed |
+| **Activity 3** | Tindahan Order App (Lab 1 of 4): Add the Views | [`Act3_ViewsAndParameters`](./Act3_ViewsAndParameters) | ✅ Completed |
 
 ---
 
@@ -131,6 +132,101 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 }
+```
+
+</details>
+
+<details>
+<summary><strong>Activity 3: Tindahan Order App – Add the Views (Lab 1 of 4) — Click to show more</strong></summary>
+
+* **Full README:** [Act3_ViewsAndParameters/README.md](./Act3_ViewsAndParameters/README.md)
+* **Instructions DOCX:** [Lab1_Tindahan_Add_the_Views_Student_Copy.docx](./Act3_ViewsAndParameters/Lab1_Tindahan_Add_the_Views_Student_Copy.docx)
+* **Date:** November 30, 2026
+
+### My Store Details
+* **Store Name:** Tindahan ni AJ
+* **Product:** Itlog (`₱12.00`)
+* **Delivery Fee:** `₱20`
+* **Location & Hours (for Lab 4):** San Isidro · `6 am - 9 pm`
+
+### What Was Done
+* **Step A – Project Setup:** Configured `TindahanApp` in Java with package & `applicationId` set to `ph.edu.nu.jondiz.tindahan`.
+* **Step B – Layout & Activity:** Replaced `activity_main.xml` with the Lab 1 `LinearLayout` view hierarchy and kept `MainActivity.java` as the default Android Studio template.
+* **Step C – Views & Parameters:** Configured `TextView` (`txtStore`, `txtProduct`, `txtPrice`), `ImageView` (`imgProduct`), `EditText` (`edtQty` with `inputType="number"`), `CheckBox` (`chkDeliver`), and `Button` (`btnAdd`).
+* **Make It Yours:** Customized `txtStore` (`Tindahan ni AJ`), `txtProduct` (`Itlog`), `txtPrice` (`₱12.00`), and `chkDeliver` (`Deliver to my house (+₱20)`).
+
+### XML Layout (`Act3_ViewsAndParameters/app/src/main/res/layout/activity_main.xml`)
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F7F5EF">
+
+    <!-- EXAMPLE: this TextView is done for you -->
+    <TextView
+        android:id="@+id/txtStore"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tindahan ni AJ"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#1B2A56" />
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:id="@+id/imgProduct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@mipmap/ic_launcher"
+            android:contentDescription="Product photo" />
+
+        <TextView
+            android:id="@+id/txtProduct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Itlog"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/txtPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="₱12.00"
+            android:textSize="18sp"
+            android:textColor="#8A6A0E" />
+
+        <EditText
+            android:id="@+id/edtQty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:hint="Quantity"
+            android:inputType="number" />
+
+        <CheckBox
+            android:id="@+id/chkDeliver"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Deliver to my house (+₱20)" />
+
+        <Button
+            android:id="@+id/btnAdd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add to Order" />
+
+    </LinearLayout>
+
+</LinearLayout>
 ```
 
 </details>

@@ -13,6 +13,8 @@
             <option value="$PROJECT_DIR$/Act1_AboutMe/app" />
             <option value="$PROJECT_DIR$/Act2_Debugging" />
             <option value="$PROJECT_DIR$/Act2_Debugging/app" />
+            <option value="$PROJECT_DIR$/Act3_ViewsAndParameters" />
+            <option value="$PROJECT_DIR$/Act3_ViewsAndParameters/app" />
           </set>
         </option>
       </GradleProjectSettings>

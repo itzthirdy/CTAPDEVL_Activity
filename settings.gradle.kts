@@ -25,3 +25,4 @@ dependencyResolutionManagement {
 rootProject.name = "Application_Development"
 include(":Act1_AboutMe:app")
 include(":Act2_Debugging:app")
+include(":Act3_ViewsAndParameters:app")
