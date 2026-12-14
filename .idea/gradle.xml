@@ -17,6 +17,10 @@
             <option value="$PROJECT_DIR$/Act3_ViewsAndParameters/app" />
             <option value="$PROJECT_DIR$/Act4_Linear_Layout" />
             <option value="$PROJECT_DIR$/Act4_Linear_Layout/app" />
+            <option value="$PROJECT_DIR$/Act5_Other_UI_Layouts" />
+            <option value="$PROJECT_DIR$/Act5_Other_UI_Layouts/app" />
+            <option value="$PROJECT_DIR$/Act6_Explicit_and_Implicit_Intents" />
+            <option value="$PROJECT_DIR$/Act6_Explicit_and_Implicit_Intents/app" />
           </set>
         </option>
       </GradleProjectSettings>
